@@ -1,0 +1,2 @@
+# QUADVENTURE – website siap hosting
+Unggah isi folder ini ke root repositori GitHub Pages, bukan file ZIP-nya. Settings > Pages > Deploy from a branch > main > /(root) > Save. Buka URL yang diterbitkan melalui HTTPS. Tunggu status siap offline sebelum memutus internet. Untuk akses pertama tanpa jaringan, gunakan QUADVENTURE-Offline.html dari paket final. Tidak ada akun siswa atau data nilai yang dikirim.

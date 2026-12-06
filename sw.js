@@ -1,0 +1,5 @@
+const BASE=new URL('./',self.location.href); const CACHE='quadventure-final-1:'+BASE.pathname;
+const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'].map(p=>new URL(p,BASE).href);
+self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(FILES);await self.skipWaiting();})()));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys()){if(k.startsWith('quadventure-final-')&&k.endsWith(':'+BASE.pathname)&&k!==CACHE)await caches.delete(k);}await self.clients.claim();})()));
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==BASE.origin||!u.pathname.startsWith(BASE.pathname))return;if(e.request.mode==='navigate'){e.respondWith((async()=>{try{const r=await fetch(e.request);if(r.ok)return r;}catch{}return (await caches.open(CACHE)).match(new URL('index.html',BASE).href);})());return;}if(FILES.includes(u.href))e.respondWith((async()=>{const c=await caches.open(CACHE);return (await c.match(e.request))||fetch(e.request);})());});
